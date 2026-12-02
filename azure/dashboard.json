@@ -1,0 +1,598 @@
+{
+  "properties": {
+    "lenses": [
+      {
+        "order": 0,
+        "parts": [
+          {
+            "position": {
+              "x": 0,
+              "y": 0,
+              "colSpan": 3,
+              "rowSpan": 4
+            },
+            "metadata": {
+              "inputs": [
+                {
+                  "name": "parameters",
+                  "value": {
+                    "id": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/rg-s2c-dev"
+                  }
+                }
+              ],
+              "type": "Extension/HubsExtension/PartType/ResourceGroupTile.ReactView"
+            }
+          },
+          {
+            "position": {
+              "x": 3,
+              "y": 0,
+              "colSpan": 6,
+              "rowSpan": 2
+            },
+            "metadata": {
+              "inputs": [
+                {
+                  "name": "options",
+                  "value": {
+                    "chart": {
+                      "metrics": [
+                        {
+                          "resourceMetadata": {
+                            "id": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/rg-s2c-dev/providers/Microsoft.Storage/storageAccounts/sts2cdev"
+                          },
+                          "name": "UsedCapacity",
+                          "aggregationType": 4,
+                          "namespace": "microsoft.storage/storageaccounts",
+                          "metricVisualization": {
+                            "displayName": "Used capacity"
+                          }
+                        }
+                      ],
+                      "title": "Avg Used capacity for sts2cdev",
+                      "titleKind": 1,
+                      "visualization": {
+                        "chartType": 2,
+                        "legendVisualization": {
+                          "isVisible": true,
+                          "position": 2,
+                          "hideHoverCard": false,
+                          "hideLabelNames": true
+                        },
+                        "axisVisualization": {
+                          "x": {
+                            "isVisible": true,
+                            "axisType": 2
+                          },
+                          "y": {
+                            "isVisible": true,
+                            "axisType": 1
+                          }
+                        }
+                      },
+                      "timespan": {
+                        "relative": {
+                          "duration": 86400000
+                        },
+                        "showUTCTime": false,
+                        "grain": 1
+                      }
+                    }
+                  },
+                  "isOptional": true
+                },
+                {
+                  "name": "sharedTimeRange",
+                  "isOptional": true
+                }
+              ],
+              "type": "Extension/HubsExtension/PartType/MonitorChartPart",
+              "settings": {
+                "content": {
+                  "options": {
+                    "chart": {
+                      "metrics": [
+                        {
+                          "resourceMetadata": {
+                            "id": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/rg-s2c-dev/providers/Microsoft.Storage/storageAccounts/sts2cdev"
+                          },
+                          "name": "UsedCapacity",
+                          "aggregationType": 4,
+                          "namespace": "microsoft.storage/storageaccounts",
+                          "metricVisualization": {
+                            "displayName": "Used capacity"
+                          }
+                        }
+                      ],
+                      "title": "Avg Used capacity for sts2cdev",
+                      "titleKind": 1,
+                      "visualization": {
+                        "chartType": 2,
+                        "legendVisualization": {
+                          "isVisible": true,
+                          "position": 2,
+                          "hideHoverCard": false,
+                          "hideLabelNames": true
+                        },
+                        "axisVisualization": {
+                          "x": {
+                            "isVisible": true,
+                            "axisType": 2
+                          },
+                          "y": {
+                            "isVisible": true,
+                            "axisType": 1
+                          }
+                        },
+                        "disablePinning": true
+                      }
+                    }
+                  }
+                }
+              },
+              "filters": {
+                "MsPortalFx_TimeRange": {
+                  "model": {
+                    "format": "local",
+                    "granularity": "auto",
+                    "relative": "1440m"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "position": {
+              "x": 3,
+              "y": 2,
+              "colSpan": 6,
+              "rowSpan": 2
+            },
+            "metadata": {
+              "inputs": [
+                {
+                  "name": "options",
+                  "value": {
+                    "chart": {
+                      "metrics": [
+                        {
+                          "resourceMetadata": {
+                            "id": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/rg-s2c-dev/providers/Microsoft.EventGrid/systemTopics/evgt-sts2cdev"
+                          },
+                          "name": "DeliverySuccessCount",
+                          "aggregationType": 1,
+                          "namespace": "microsoft.eventgrid/systemtopics",
+                          "metricVisualization": {
+                            "displayName": "Delivered Events"
+                          }
+                        },
+                        {
+                          "resourceMetadata": {
+                            "id": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/rg-s2c-dev/providers/Microsoft.EventGrid/systemTopics/evgt-sts2cdev"
+                          },
+                          "name": "DeliveryAttemptFailCount",
+                          "aggregationType": 1,
+                          "namespace": "microsoft.eventgrid/systemtopics",
+                          "metricVisualization": {
+                            "displayName": "Delivery Failed Events"
+                          }
+                        }
+                      ],
+                      "title": "Sum Delivered Events and Sum Delivery Failed Events for evgt-sts2cdev",
+                      "titleKind": 1,
+                      "visualization": {
+                        "chartType": 2,
+                        "legendVisualization": {
+                          "isVisible": true,
+                          "position": 2,
+                          "hideHoverCard": false,
+                          "hideLabelNames": true
+                        },
+                        "axisVisualization": {
+                          "x": {
+                            "isVisible": true,
+                            "axisType": 2
+                          },
+                          "y": {
+                            "isVisible": true,
+                            "axisType": 1
+                          }
+                        }
+                      },
+                      "timespan": {
+                        "relative": {
+                          "duration": 86400000
+                        },
+                        "showUTCTime": false,
+                        "grain": 1
+                      }
+                    }
+                  },
+                  "isOptional": true
+                },
+                {
+                  "name": "sharedTimeRange",
+                  "isOptional": true
+                }
+              ],
+              "type": "Extension/HubsExtension/PartType/MonitorChartPart",
+              "settings": {
+                "content": {
+                  "options": {
+                    "chart": {
+                      "metrics": [
+                        {
+                          "resourceMetadata": {
+                            "id": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/rg-s2c-dev/providers/Microsoft.EventGrid/systemTopics/evgt-sts2cdev"
+                          },
+                          "name": "DeliverySuccessCount",
+                          "aggregationType": 1,
+                          "namespace": "microsoft.eventgrid/systemtopics",
+                          "metricVisualization": {
+                            "displayName": "Delivered Events"
+                          }
+                        },
+                        {
+                          "resourceMetadata": {
+                            "id": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/rg-s2c-dev/providers/Microsoft.EventGrid/systemTopics/evgt-sts2cdev"
+                          },
+                          "name": "DeliveryAttemptFailCount",
+                          "aggregationType": 1,
+                          "namespace": "microsoft.eventgrid/systemtopics",
+                          "metricVisualization": {
+                            "displayName": "Delivery Failed Events"
+                          }
+                        }
+                      ],
+                      "title": "Sum Delivered Events and Sum Delivery Failed Events for evgt-sts2cdev",
+                      "titleKind": 1,
+                      "visualization": {
+                        "chartType": 2,
+                        "legendVisualization": {
+                          "isVisible": true,
+                          "position": 2,
+                          "hideHoverCard": false,
+                          "hideLabelNames": true
+                        },
+                        "axisVisualization": {
+                          "x": {
+                            "isVisible": true,
+                            "axisType": 2
+                          },
+                          "y": {
+                            "isVisible": true,
+                            "axisType": 1
+                          }
+                        },
+                        "disablePinning": true
+                      }
+                    }
+                  }
+                }
+              },
+              "filters": {
+                "MsPortalFx_TimeRange": {
+                  "model": {
+                    "format": "local",
+                    "granularity": "auto",
+                    "relative": "1440m"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "position": {
+              "x": 0,
+              "y": 4,
+              "colSpan": 2,
+              "rowSpan": 2
+            },
+            "metadata": {
+              "inputs": [
+                {
+                  "name": "budgetId",
+                  "value": "subscriptions/<SUBSCRIPTION_ID>/providers/Microsoft.Consumption/budgets/budget-s2c"
+                }
+              ],
+              "type": "Extension/Microsoft_Azure_CostManagement/PartType/BudgetDetailsPinnedPart"
+            }
+          },
+          {
+            "position": {
+              "x": 3,
+              "y": 4,
+              "colSpan": 6,
+              "rowSpan": 4
+            },
+            "metadata": {
+              "inputs": [],
+              "type": "Extension/HubsExtension/PartType/MarkdownPart",
+              "settings": {
+                "content": {
+                  "content": "- Airflow UI: http://localhost:8080 (local)\n- Snowflake: https://app.snowflake.com → AUDIT.V_PIPELINE_GATE\n- GitHub Actions: https://github.com/diponkarsinha/s2c-snowflake-data-source/actions",
+                  "title": "S2C links",
+                  "subtitle": "My subtitle",
+                  "markdownSource": 1,
+                  "markdownUri": ""
+                }
+              }
+            }
+          },
+          {
+            "position": {
+              "x": 2,
+              "y": 8,
+              "colSpan": 8,
+              "rowSpan": 2
+            },
+            "metadata": {
+              "inputs": [
+                {
+                  "name": "options",
+                  "value": {
+                    "chart": {
+                      "metrics": [
+                        {
+                          "resourceMetadata": {
+                            "id": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/rg-s2c-dev/providers/Microsoft.DataFactory/factories/adf-s2c-dev"
+                          },
+                          "name": "PipelineSucceededRuns",
+                          "aggregationType": 1,
+                          "namespace": "microsoft.datafactory/factories",
+                          "metricVisualization": {
+                            "displayName": "Succeeded pipeline runs metrics"
+                          }
+                        },
+                        {
+                          "resourceMetadata": {
+                            "id": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/rg-s2c-dev/providers/Microsoft.DataFactory/factories/adf-s2c-dev"
+                          },
+                          "name": "PipelineFailedRuns",
+                          "aggregationType": 1,
+                          "namespace": "microsoft.datafactory/factories",
+                          "metricVisualization": {
+                            "displayName": "Failed pipeline runs metrics"
+                          }
+                        }
+                      ],
+                      "title": "Sum Succeeded pipeline runs metrics and Sum Failed pipeline runs metrics for adf-s2c-dev",
+                      "titleKind": 1,
+                      "visualization": {
+                        "chartType": 2,
+                        "legendVisualization": {
+                          "isVisible": true,
+                          "position": 2,
+                          "hideHoverCard": false,
+                          "hideLabelNames": true
+                        },
+                        "axisVisualization": {
+                          "x": {
+                            "isVisible": true,
+                            "axisType": 2
+                          },
+                          "y": {
+                            "isVisible": true,
+                            "axisType": 1
+                          }
+                        }
+                      },
+                      "timespan": {
+                        "relative": {
+                          "duration": 86400000
+                        },
+                        "showUTCTime": false,
+                        "grain": 1
+                      }
+                    }
+                  },
+                  "isOptional": true
+                },
+                {
+                  "name": "sharedTimeRange",
+                  "isOptional": true
+                }
+              ],
+              "type": "Extension/HubsExtension/PartType/MonitorChartPart",
+              "settings": {
+                "content": {
+                  "options": {
+                    "chart": {
+                      "metrics": [
+                        {
+                          "resourceMetadata": {
+                            "id": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/rg-s2c-dev/providers/Microsoft.DataFactory/factories/adf-s2c-dev"
+                          },
+                          "name": "PipelineSucceededRuns",
+                          "aggregationType": 1,
+                          "namespace": "microsoft.datafactory/factories",
+                          "metricVisualization": {
+                            "displayName": "Succeeded pipeline runs metrics"
+                          }
+                        },
+                        {
+                          "resourceMetadata": {
+                            "id": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/rg-s2c-dev/providers/Microsoft.DataFactory/factories/adf-s2c-dev"
+                          },
+                          "name": "PipelineFailedRuns",
+                          "aggregationType": 1,
+                          "namespace": "microsoft.datafactory/factories",
+                          "metricVisualization": {
+                            "displayName": "Failed pipeline runs metrics"
+                          }
+                        }
+                      ],
+                      "title": "Sum Succeeded pipeline runs metrics and Sum Failed pipeline runs metrics for adf-s2c-dev",
+                      "titleKind": 1,
+                      "visualization": {
+                        "chartType": 2,
+                        "legendVisualization": {
+                          "isVisible": true,
+                          "position": 2,
+                          "hideHoverCard": false,
+                          "hideLabelNames": true
+                        },
+                        "axisVisualization": {
+                          "x": {
+                            "isVisible": true,
+                            "axisType": 2
+                          },
+                          "y": {
+                            "isVisible": true,
+                            "axisType": 1
+                          }
+                        },
+                        "disablePinning": true
+                      }
+                    }
+                  }
+                }
+              },
+              "filters": {
+                "MsPortalFx_TimeRange": {
+                  "model": {
+                    "format": "local",
+                    "granularity": "auto",
+                    "relative": "1440m"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "position": {
+              "x": 0,
+              "y": 10,
+              "colSpan": 6,
+              "rowSpan": 4
+            },
+            "metadata": {
+              "inputs": [
+                {
+                  "name": "scope",
+                  "value": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/rg-s2c-dev"
+                },
+                {
+                  "name": "scopeName",
+                  "value": "rg-s2c-dev"
+                },
+                {
+                  "name": "view",
+                  "value": {
+                    "currency": "EUR",
+                    "dateRange": "LastMonth",
+                    "query": {
+                      "type": "ActualCost",
+                      "dataSet": {
+                        "granularity": "Daily",
+                        "aggregation": {
+                          "totalCost": {
+                            "name": "Cost",
+                            "function": "Sum"
+                          },
+                          "totalCostUSD": {
+                            "name": "CostUSD",
+                            "function": "Sum"
+                          }
+                        },
+                        "sorting": [
+                          {
+                            "direction": "ascending",
+                            "name": "UsageDate"
+                          }
+                        ]
+                      },
+                      "timeframe": "None"
+                    },
+                    "chart": "Area",
+                    "accumulated": "true",
+                    "pivots": [
+                      {
+                        "type": "Dimension",
+                        "name": "ServiceName"
+                      },
+                      {
+                        "type": "Dimension",
+                        "name": "ResourceLocation"
+                      },
+                      {
+                        "type": "Dimension",
+                        "name": "ResourceId"
+                      }
+                    ],
+                    "scope": "subscriptions/<SUBSCRIPTION_ID>/resourceGroups/rg-s2c-dev",
+                    "kpis": [
+                      {
+                        "type": "Budget",
+                        "id": "COST_NAVIGATOR.BUDGET_OPTIONS.NONE",
+                        "enabled": true,
+                        "extendedProperties": {
+                          "name": "COST_NAVIGATOR.BUDGET_OPTIONS.NONE"
+                        }
+                      },
+                      {
+                        "type": "Forecast",
+                        "enabled": true
+                      }
+                    ],
+                    "displayName": "AccumulatedCosts"
+                  },
+                  "isOptional": true
+                },
+                {
+                  "name": "externalState",
+                  "isOptional": true
+                }
+              ],
+              "type": "Extension/Microsoft_Azure_CostManagement/PartType/CostAnalysisPinPart",
+              "deepLink": "#@<TENANT_DOMAIN>/resource/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/rg-s2c-dev/costanalysis"
+            }
+          }
+        ]
+      }
+    ],
+    "metadata": {
+      "model": {
+        "timeRange": {
+          "value": {
+            "relative": {
+              "duration": 24,
+              "timeUnit": 1
+            }
+          },
+          "type": "MsPortalFx.Composition.Configuration.ValueTypes.TimeRange"
+        },
+        "filterLocale": {
+          "value": "en-us"
+        },
+        "filters": {
+          "value": {
+            "MsPortalFx_TimeRange": {
+              "model": {
+                "format": "utc",
+                "granularity": "auto",
+                "relative": "24h"
+              },
+              "displayCache": {
+                "name": "UTC Time",
+                "value": "Past 24 hours"
+              },
+              "filteredPartIds": [
+                "StartboardPart-MonitorChartPart-eada3f8e-8742-431b-9a98-1769a6b07520",
+                "StartboardPart-MonitorChartPart-eada3f8e-8742-431b-9a98-1769a6b07522",
+                "StartboardPart-MonitorChartPart-eada3f8e-8742-431b-9a98-1769a6b07526"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "name": "s2c-dev-health",
+  "type": "Microsoft.Portal/dashboards",
+  "location": "INSERT LOCATION",
+  "tags": {
+    "hidden-title": "s2c-dev-health"
+  },
+  "apiVersion": "2022-12-01-preview"
+}
