@@ -56,7 +56,7 @@ default_args = {
     catchup=False,
     max_active_runs=1,
     default_args=default_args,
-    params={"force": False},
+    params={"force": False, "full_refresh": False},
     tags=["s2c", "snowflake", "dbt", "adf"],
 )
 def s2c_daily():
@@ -96,8 +96,9 @@ def s2c_daily():
         return status
 
     @task(execution_timeout=timedelta(minutes=45))
-    def dbt_build() -> None:
-        """Run dbt build (staging -> marts + tests) with the CI profile and the Key Vault key."""
+    def dbt_build(full_refresh: str) -> None:
+        """Run dbt build (staging -> marts + tests) with the CI profile and the Key Vault key.
+        full_refresh=True rebuilds incremental models from scratch (use once after a RAW reset)."""
         extra = SnowflakeHook.get_connection(SF_CONN).extra_dejson
         key = extra["private_key_content"]
         if "BEGIN" not in key:
@@ -110,12 +111,23 @@ def s2c_daily():
             "SNOWFLAKE_PRIVATE_KEY": key,
             "SNOWFLAKE_DATABASE": extra["database"],
         }
-        r = subprocess.run([DBT_BIN, "build", "--fail-fast"], cwd=DBT_DIR, env=env,
+        cmd = [DBT_BIN, "build", "--fail-fast"]
+        if str(full_refresh).strip().lower() == "true":
+            cmd.append("--full-refresh")
+        print("Running: dbt " + " ".join(cmd[1:]))
+        r = subprocess.run(cmd, cwd=DBT_DIR, env=env,
                            capture_output=True, text=True)
         print(r.stdout[-20000:])
         print(r.stderr[-5000:])
         if r.returncode != 0:
-            raise RuntimeError(f"dbt build failed (exit code {r.returncode})")
+            try:
+                import json
+                with open(f"{DBT_DIR}/target/run_results.json") as fh:
+                    res = json.load(fh)["results"]
+                bad = [f'{x["unique_id"]}: {x["message"]}' for x in res if x["status"] in ("error", "fail")]
+            except Exception as e:
+                bad = [f"could not read run_results.json: {e}"]
+            raise RuntimeError("dbt build failed: " + " | ".join(bad))
 
     archive_files = AzureDataFactoryRunPipelineOperator(
         task_id="archive_files",
@@ -137,7 +149,7 @@ def s2c_daily():
         >> collect_load_history
         >> run_dq
         >> check_gate()
-        >> dbt_build()
+        >> dbt_build("{{ params.full_refresh }}")
         >> archive_files
         >> refresh_power_bi
     )
