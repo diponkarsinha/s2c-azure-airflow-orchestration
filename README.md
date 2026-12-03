@@ -18,3 +18,9 @@ In progress: Phase 1 (storage)
 - [Cost estimate](docs/cost_estimate.md)
 - [Design document](docs/design.md)
 - [Backlog board](https://github.com/users/diponkarsinha/projects/1)
+
+## Azure health dashboard
+
+One shared Azure dashboard (`s2c-dev-health`) for the platform: storage size, Event Grid delivered vs failed, ADF archive runs succeeded vs failed, budget and accumulated cost, plus links to Airflow, Snowflake and GitHub Actions. Exported as code in [`azure/dashboard.json`](azure/dashboard.json) (IDs replaced).
+
+![Azure health dashboard](docs/images/azure/43-dashboard.png)
