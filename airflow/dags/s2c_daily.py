@@ -78,6 +78,10 @@ def s2c_daily():
     collect_load_history = SQLExecuteQueryOperator(
         task_id="collect_load_history", conn_id=SF_CONN, autocommit=True, sql="CALL AUDIT.SP_COLLECT_LOAD_HISTORY()"
     )
+    process_risk_events = SQLExecuteQueryOperator(
+        task_id="process_risk_events", conn_id=SF_CONN, autocommit=True,
+        sql="CALL STREAMING.SP_PROCESS_RISK_EVENTS()",
+    )
     run_dq = SQLExecuteQueryOperator(
         task_id="run_dq", conn_id=SF_CONN, autocommit=True, sql="CALL AUDIT.SP_RUN_DQ(TRUE)"
     )
@@ -147,6 +151,7 @@ def s2c_daily():
         check_new_files(SINCE, "{{ params.force }}")
         >> load_batch
         >> collect_load_history
+        >> process_risk_events
         >> run_dq
         >> check_gate()
         >> dbt_build("{{ params.full_refresh }}")
